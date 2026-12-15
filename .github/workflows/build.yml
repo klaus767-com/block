@@ -3,6 +3,9 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -22,3 +25,12 @@ jobs:
         with:
           name: BlokLauncher-APK
           path: app/build/outputs/apk/debug/app-debug.apk
+      - name: Publish APK to Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk BlokLauncher.apk
+          gh release create "build-${{ github.run_number }}" BlokLauncher.apk \
+            --title "Блок лаунчер, сборка ${{ github.run_number }}" \
+            --notes "Debug APK. Скачай BlokLauncher.apk и установи." \
+            --latest
