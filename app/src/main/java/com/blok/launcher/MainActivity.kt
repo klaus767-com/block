@@ -22,6 +22,7 @@ import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -242,7 +243,12 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 private fun T(s: String, size: TextUnit = 14.sp, color: Color = Ink, weight: FontWeight = FontWeight.Normal) =
-    Text(s, color = color, fontSize = size, fontFamily = Mono, fontWeight = weight, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    BasicText(
+        s,
+        style = TextStyle(color = color, fontSize = size, fontFamily = Mono, fontWeight = weight),
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis
+    )
 
 @Composable
 private fun RowScope.Cell(
